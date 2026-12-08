@@ -1,10 +1,10 @@
 # ws-kit
 
-> . Part of the WyattAu estate: https://wyattsnotes.wyattau.com
+> Generic authenticated typed WebSocket: BroadcastHub, RoomManager, heartbeat. Part of the WyattAu estate: https://wyattsnotes.wyattau.com
 
 ## Crates
 
-- [ws-kit](https://docs.rs/ws-kit): v?, 
+- [ws-kit](https://docs.rs/ws-kit): v1.0.1, Generic authenticated typed WebSocket: BroadcastHub, RoomManager, heartbeat
 
 ## Docs
 
