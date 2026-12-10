@@ -6,7 +6,7 @@
 
 use thiserror::Error;
 
-#[cfg(feature = "axum")]
+#[cfg(all(feature = "axum", not(target_arch = "wasm32")))]
 use http::request::Parts;
 
 /// Where to look for a token.
@@ -85,7 +85,7 @@ impl TokenExtractor {
     /// (e.g. `"token=abc&foo=bar"` without leading `?`).
     ///
     /// Returns `None` if no token was found in any source.
-    #[cfg(feature = "axum")]
+    #[cfg(all(feature = "axum", not(target_arch = "wasm32")))]
     pub fn extract_token(&self, parts: &Parts, query: &str) -> Option<String> {
         for src in &self.sources {
             match src {
@@ -143,12 +143,12 @@ impl TokenExtractor {
     }
 
     /// Validate presence of token, returning a typed error.
-    #[cfg(feature = "axum")]
+    #[cfg(all(feature = "axum", not(target_arch = "wasm32")))]
     pub fn require_token(&self, parts: &Parts, query: &str) -> Result<String, WsAuthError> {
         self.extract_token(parts, query).ok_or(WsAuthError::Missing)
     }
 
-    #[cfg(feature = "axum")]
+    #[cfg(all(feature = "axum", not(target_arch = "wasm32")))]
     fn extract_bearer(parts: &Parts) -> Option<String> {
         let val = parts.headers.get(http::header::AUTHORIZATION)?;
         let s = val.to_str().ok()?;
@@ -206,7 +206,7 @@ impl TokenExtractor {
         None
     }
 
-    #[cfg(feature = "axum")]
+    #[cfg(all(feature = "axum", not(target_arch = "wasm32")))]
     fn extract_cookie(parts: &Parts, name: &str) -> Option<String> {
         let val = parts.headers.get(http::header::COOKIE)?;
         let s = val.to_str().ok()?;
@@ -407,7 +407,7 @@ mod tests {
         assert_eq!(ex.extract_from_parts(None, None, ""), None);
     }
 
-    #[cfg(feature = "axum")]
+    #[cfg(all(feature = "axum", not(target_arch = "wasm32")))]
     mod axum_tests {
         use super::*;
         use http::{HeaderMap, Request};

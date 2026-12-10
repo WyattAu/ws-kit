@@ -96,7 +96,7 @@ pub use origin::{normalize_origin, origin_allowed};
 pub use room::{Room, RoomManager, RoomRegistry};
 pub use stats::{RoomStats, Stats, StatsRecorder};
 
-#[cfg(feature = "axum")]
+#[cfg(all(feature = "axum", not(target_arch = "wasm32")))]
 #[cfg_attr(docsrs, doc(cfg(feature = "axum")))]
 pub use origin::origin_allowed_in_parts;
 

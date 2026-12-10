@@ -96,7 +96,7 @@ pub fn origin_allowed(origin: Option<&str>, allowed_origins: &[String]) -> bool 
 /// REQ-WSKIT-200: [`origin_allowed`] over the `Origin` header of an upgrade
 /// request. Call this in the upgrade handler **before** `WebSocketUpgrade::
 /// on_upgrade`; a `false` result should map to `403 Forbidden`.
-#[cfg(feature = "axum")]
+#[cfg(all(feature = "axum", not(target_arch = "wasm32")))]
 pub fn origin_allowed_in_parts(parts: &http::request::Parts, allowed_origins: &[String]) -> bool {
     let origin = parts
         .headers
@@ -235,7 +235,7 @@ mod tests {
         assert!(!origin_allowed(Some("ws://example.com"), &allowed));
     }
 
-    #[cfg(feature = "axum")]
+    #[cfg(all(feature = "axum", not(target_arch = "wasm32")))]
     mod parts_tests {
         use super::*;
         use http::{HeaderMap, Request};
