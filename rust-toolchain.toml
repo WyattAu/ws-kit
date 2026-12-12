@@ -1,0 +1,5 @@
+# Toolchain pin: stable, matching the CI (dtolnay/rust-toolchain@stable).
+# Pinned per ADR-0011 (the estate toolchain-pin decision) so local fmt/clippy
+# match CI exactly. Bump by one deliberate commit that also updates CI.
+[toolchain]
+channel = "stable"
