@@ -81,6 +81,8 @@ pub mod origin;
 pub mod redis_rooms;
 pub mod room;
 pub mod stats;
+#[cfg(feature = "wasm")]
+pub mod wasm;
 
 // Model-checking tests for `counter` — compiled only under `--cfg loom`.
 #[cfg(loom)]

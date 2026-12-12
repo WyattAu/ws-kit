@@ -23,6 +23,10 @@ pub enum WsError {
     #[error("too many connections")]
     TooManyConnections,
 
+    /// Browser WebSocket transport failure (wasm).
+    #[error("wasm websocket: {0}")]
+    Wasm(String),
+
     /// Broadcast channel is full or lagged.
     #[error("broadcast channel full")]
     BroadcastFull,

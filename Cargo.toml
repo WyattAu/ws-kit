@@ -49,6 +49,8 @@ unexpected_cfgs = { level = "warn", check-cfg = ['cfg(loom)'] }
 
 [features]
 default = ["axum"]
+# Browser WebSocket client transport (web-sys). wasm targets only.
+wasm = ["dep:web-sys", "dep:wasm-bindgen", "dep:wasm-bindgen-futures", "dep:js-sys"]
 axum = ["dep:axum", "dep:http"]
 # Application-layer DEFLATE compression for `Frame` payloads. NOT
 # permessage-deflate (unavailable in tokio-tungstenite 0.29 / axum 0.8 —
@@ -119,3 +121,13 @@ http = { version = "1", optional = true }
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies.tokio]
 version = "1"
 features = ["rt-multi-thread"]
+
+# Browser transport dependencies (enabled by the `wasm` feature).
+[target.'cfg(target_family = "wasm")'.dependencies]
+web-sys = { version = "0.3", optional = true, features = [
+    "WebSocket", "MessageEvent", "BinaryType", "EventTarget", "Event",
+    "CloseEvent", "ErrorEvent",
+] }
+wasm-bindgen = { version = "0.2", optional = true }
+wasm-bindgen-futures = { version = "0.4", optional = true }
+js-sys = { version = "0.3", optional = true }
