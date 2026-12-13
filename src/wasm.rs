@@ -115,7 +115,12 @@ fn js_err(value: JsValue) -> WsError {
     WsError::Wasm(text)
 }
 
-fn decode_payload(data: JsValue) -> Result<Frame, WsError> {
+/// Converts a `web_sys` WebSocket message payload (string or
+/// ArrayBuffer) into the kit's [`Frame`].
+///
+/// # Errors
+/// Payload is neither a JS string nor an ArrayBuffer.
+pub fn decode_payload(data: JsValue) -> Result<Frame, WsError> {
     if let Some(text) = data.as_string() {
         return Ok(Frame::Text(text));
     }
@@ -140,3 +145,4 @@ async fn wait_open(socket: &WebSocket) -> Result<(), WsError> {
     drop(on_open);
     opened.map_err(|_| WsError::Wasm("socket never opened".into()))
 }
+

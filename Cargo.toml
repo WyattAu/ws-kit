@@ -31,16 +31,14 @@ futures-util = { version = "0.3", default-features = false, features = ["std"], 
 metrics = { version = "0.24", optional = true }
 
 [dev-dependencies]
-tokio = { version = "1", features = ["full"] }
-proptest = "1"
-criterion = { version = "0.5", features = ["html_reports"] }
-# `Frame::Binary(Bytes)` construction in integration tests.
-bytes = "1"
-# Deterministic CI perf gate (instruction counts; needs valgrind to run).
-iai-callgrind = "0.16"
 
 # Model-checking tests (see src/loom_tests.rs). Activated only with
 # RUSTFLAGS="--cfg loom"; the lib swaps std atomics for loom's equivalents.
+
+[target.'cfg(target_family = "wasm")'.dev-dependencies]
+wasm-bindgen-test = "=0.3.80"
+# Transitive test-dep randomness needs the documented wasm backend.
+getrandom = { version = "0.3", features = ["wasm_js"] }
 [target.'cfg(loom)'.dependencies]
 loom = { version = "0.7", features = ["futures"] }
 
