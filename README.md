@@ -7,6 +7,14 @@
 
 Generic authenticated typed WebSocket toolkit for Rust; `BroadcastHub`, `RoomManager`, heartbeat, and token extraction for Axum.
 
+## wasm
+
+The core builds for `wasm32-unknown-unknown` and `wasm32-wasip1`; the
+`wasm` feature adds a browser WebSocket client transport (`WsClient`
+over `web_sys`, with the kit's `Frame` model and callbacks kept alive by
+the client). The payload mapping is runtime-tested under Node. The
+`axum` (default) and `redis` features are native-only.
+
 ## Features
 
 - `axum` (default); Axum `ws` + `tower`, `TokenExtractor::extract_token(&Parts, _)`
